@@ -14,15 +14,13 @@
 const { ethers } = require("hardhat");
 
 async function main() {
-  const [deployer, oracle, beekeeper, processor, distributor] =
-    await ethers.getSigners();
+  const [deployer] = await ethers.getSigners();
 
   console.log("=================================================");
   console.log("  ApiChain Kenya -- Contract Deployment");
   console.log("=================================================");
   console.log(`  Deployer : ${deployer.address}`);
-  console.log(`  Oracle   : ${oracle.address}`);
-  console.log(`  Beekeeper: ${beekeeper.address}`);
+  console.log("  (All roles granted to deployer for initial setup)");
   console.log("");
 
   // ----------------------------------------------------------------
@@ -54,22 +52,20 @@ async function main() {
   // ----------------------------------------------------------------
   // Step 3: Grant roles to test actors
   // ----------------------------------------------------------------
-  console.log("\n3. Granting roles...");
+  console.log("\n3. Granting deployer all roles (initial setup)...");
 
   const BEEKEEPER_ROLE   = await roleManager.BEEKEEPER_ROLE();
   const PROCESSOR_ROLE   = await roleManager.PROCESSOR_ROLE();
   const ORACLE_ROLE      = await roleManager.ORACLE_ROLE();
   const DISTRIBUTOR_ROLE = await roleManager.DISTRIBUTOR_ROLE();
 
-  await roleManager.grantActorRole(ORACLE_ROLE,      oracle.address);
-  await roleManager.grantActorRole(BEEKEEPER_ROLE,   beekeeper.address);
-  await roleManager.grantActorRole(PROCESSOR_ROLE,   processor.address);
-  await roleManager.grantActorRole(DISTRIBUTOR_ROLE, distributor.address);
+  await roleManager.grantActorRole(ORACLE_ROLE,      deployer.address);
+  await roleManager.grantActorRole(BEEKEEPER_ROLE,   deployer.address);
+  await roleManager.grantActorRole(PROCESSOR_ROLE,   deployer.address);
+  await roleManager.grantActorRole(DISTRIBUTOR_ROLE, deployer.address);
 
-  console.log(`   ORACLE_ROLE      -> ${oracle.address}`);
-  console.log(`   BEEKEEPER_ROLE   -> ${beekeeper.address}`);
-  console.log(`   PROCESSOR_ROLE   -> ${processor.address}`);
-  console.log(`   DISTRIBUTOR_ROLE -> ${distributor.address}`);
+  console.log(`   All roles granted to deployer: ${deployer.address}`);
+  console.log("   Rotate roles later via grantActorRole() using the admin account.");
 
   // ----------------------------------------------------------------
   // Summary
